@@ -1,6 +1,6 @@
 {
   "name": "oc-stats-tui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A colorful usage, cost and latency dashboard for OpenCode's terminal UI.",
   "license": "MIT",
   "author": "oc-stats contributors",
@@ -30,16 +30,15 @@
     "observability"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
   },
   "exports": {
-    "./tui": "./tui.tsx"
+    "./tui": "./dist/tui.js"
   },
   "files": [
-    "tui.tsx",
-    "sidebar.tsx",
-    "data.ts",
-    "format.ts",
+    "dist",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -48,6 +47,10 @@
     "@opencode/plugin": "^2.2.5"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-typescript": "^7.27.1",
+    "babel-preset-solid": "^1.9.16",
+    "esbuild": "^0.28.2",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-11-29
+
+### Fixed
+
+- Ship a compiled TUI entry (`dist/tui.js`) so OpenCode's native JS host keeps Solid
+  reactivity. Raw `.tsx` was loaded with Bun's JSX transform, which evaluated `Show`
+  children eagerly and snapshotted signals: the sidebar crashed on `project().cost` and
+  the panel never left `Loading stats…`. Fixes #1.
+- Guard the sidebar project section with `Show`'s callback form.
+
 ## 0.2.0 — 2026-11-07
 
 ### Added

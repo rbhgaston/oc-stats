@@ -38,6 +38,9 @@ Reload OpenCode (`/reload`), then type:
 
 ```bash
 git clone https://github.com/rbhgaston/oc-stats.git ~/.config/opencode/plugins/oc-stats
+cd ~/.config/opencode/plugins/oc-stats
+npm install
+npm run build
 ```
 
 Add it to `plugins` in `~/.config/opencode/cli.json`:
@@ -204,10 +207,11 @@ remote OpenCode server.
 git clone https://github.com/rbhgaston/oc-stats.git ~/.config/opencode/plugins/oc-stats
 cd ~/.config/opencode/plugins/oc-stats
 npm install
+npm run build
 npm run typecheck
 ```
 
-Edit the source, then run `/reload` in OpenCode to pick up the changes.
+Edit the source, run `npm run build`, then run `/reload` in OpenCode to pick up the changes.
 
 | file | role |
 | --- | --- |
@@ -215,6 +219,8 @@ Edit the source, then run `/reload` in OpenCode to pick up the changes.
 | `sidebar.tsx` | the compact Stats panel in the session sidebar |
 | `data.ts` | OpenCode API reads and aggregation |
 | `format.ts` | display formatting |
+| `build.mjs` | compiles the Solid TSX and bundles `dist/tui.js` |
+| `dist/` | generated TUI entry loaded by OpenCode (not committed) |
 | `docs/` | README previews and their generator |
 
 Issues and pull requests are welcome at

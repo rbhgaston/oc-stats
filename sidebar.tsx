@@ -317,19 +317,23 @@ export function StatsSidebar(props: {
           <CostBar theme={theme()} width={width()} split={split()} />
 
           <Show when={project()}>
-            <Header
-              theme={theme()}
-              label="Project"
-              color={theme().text.feedback.warning.base}
-              note={projectName()}
-              width={width()}
-            />
-            <Row
-              theme={theme()}
-              label="Cost"
-              value={usd(project()!.cost)}
-              color={theme().text.feedback.success.base}
-            />
+            {(scoped) => (
+              <>
+                <Header
+                  theme={theme()}
+                  label="Project"
+                  color={theme().text.feedback.warning.base}
+                  note={projectName()}
+                  width={width()}
+                />
+                <Row
+                  theme={theme()}
+                  label="Cost"
+                  value={usd(scoped().cost)}
+                  color={theme().text.feedback.success.base}
+                />
+              </>
+            )}
           </Show>
 
           <Header
